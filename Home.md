@@ -1,6 +1,6 @@
 Welcome to the crc-steps wiki!
 
 # Content
-1. [Installation](Installing-CRC.md)
-2. [Configuration](Configuring-CRC.md)
-3. [Common tasks](Common-tasks.md)
+1. [Installation](Installing CRC)
+2. [Configuration](Configuring CRC)
+3. [Common tasks](Common tasks)
