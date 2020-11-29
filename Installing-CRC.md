@@ -58,7 +58,7 @@ OpenShift version: 4.6.1 (embedded in binary)
 Increase the ammount of memory that CRC may use
 ```
 # For example 20GB (I have 32GB RAM Available)
-crc config memory 20480
+crc config set memory 20480
 ```
 
 Make sure you do not use all of your ram.
