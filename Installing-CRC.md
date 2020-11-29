@@ -86,7 +86,7 @@ On the following page, you could download the pull secret.
 
 Download the secret, move it to the root of your home dir:
 ```
-move ~/Downloads/pull-secret ~/.
+mv ~/Downloads/pull-secret ~/.
 ```
 
 
