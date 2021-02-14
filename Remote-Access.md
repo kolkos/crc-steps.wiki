@@ -12,6 +12,7 @@ I've combined the sources below to one configuration.
   - [Step 4: Configure DNS](#step-4-configure-dns)
     - [Step 4a: Use Pi-hole as your local DNS](#step-4a-use-pi-hole-as-your-local-dns)
     - [Step 4b: Use dnsmasq](#step-4b-use-dnsmasq)
+  - [Step 5: Test configuration](#step-5-test-configuration)
 
 ## Sources
 * https://www.openshift.com/blog/accessing-codeready-containers-on-a-remote-server/
@@ -167,8 +168,52 @@ Next steps:
 3. Now go to `Settings`
 4. Click `Restart DNS resolver`
 
-If you have configured your clients correctly, you can now open the [OpenShift Console](https://console-openshift-console.apps-crc.testing/) from your client
-
 
 ### Step 4b: Use dnsmasq
 > The following configuration should be done on (each of) your **clients**
+
+> I've had some trouble to get things working on Fedora 33 because of the Network Manager, that is why I switched to the pi-hole setup. 
+
+Install `dnsmasq`
+```
+sudo dnf install dnsmasq
+```
+
+Change the DNS of `NetworkManager` to use dnsmasq
+```
+sudo tee /etc/NetworkManager/conf.d/use-dnsmasq.conf &>/dev/null <<EOF
+[main]
+dns=dnsmasq
+EOF
+```
+
+Set the IP Address of your CRC Host as a variable:
+```
+export CRC_HOST_IP=x.x.x.x
+# for example:
+export CRC_HOST_IP=192.168.178.254
+```
+
+Create the `dnsmasq` configuration:
+
+```
+sudo tee /etc/NetworkManager/dnsmasq.d/external-crc.conf &>/dev/null <<EOF
+address=/apps-crc.testing/$CRC_HOST_IP
+address=/api.crc.testing/$CRC_HOST_IP
+EOF
+```
+
+Reload the `NetworkManager`
+```
+sudo systemctl reload NetworkManager
+```
+
+## Step 5: Test configuration
+>The following configuration should be done on (each of) your **clients**
+
+If you have configured your clients correctly, you can now open the [OpenShift Console](https://console-openshift-console.apps-crc.testing/) from your client.
+
+You also should be able to login using `oc`:
+```
+oc login -u developer -p developer https://api.crc.testing:6443
+```
